@@ -1,4 +1,4 @@
-package com.cloudtech.monitoramento.model;
+package com.cloudtech.monitoramento.models;
 
 public class Producao {
 
