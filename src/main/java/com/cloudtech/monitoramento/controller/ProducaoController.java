@@ -9,7 +9,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import com.cloudtech.monitoramento.model.Producao;
+import com.cloudtech.monitoramento.models.Producao;
 
 @RestController
 @RequestMapping("/producao")
