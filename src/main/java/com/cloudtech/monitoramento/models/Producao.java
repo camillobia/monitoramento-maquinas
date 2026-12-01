@@ -1,52 +1,56 @@
 package com.cloudtech.monitoramento.models;
 
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Pattern;
+import jakarta.validation.constraints.PositiveOrZero;
+
+/**
+ * Registro operacional de uma máquina: consumo de energia, horário de
+ * acionamento e quantidade de peças produzidas.
+ */
 public class Producao {
 
-    private Long machineId;
-    private double consumoKw;
-    private String horarioAtivacao;
-    private int pecasProduzidas;
+    private Long id;
+
+    @NotNull(message = "O id da máquina (maquinaId) é obrigatório")
+    private Long maquinaId;
+
+    @NotNull(message = "O consumo em kW é obrigatório")
+    @PositiveOrZero(message = "O consumo em kW não pode ser negativo")
+    private Double consumoKw;
+
+    @NotBlank(message = "O horário de acionamento é obrigatório")
+    @Pattern(regexp = "([01]\\d|2[0-3]):[0-5]\\d", message = "O horário deve estar no formato HH:mm")
+    private String horarioAcionamento;
+
+    @NotNull(message = "A quantidade de peças produzidas é obrigatória")
+    @PositiveOrZero(message = "A quantidade de peças não pode ser negativa")
+    private Integer pecasProduzidas;
 
     public Producao() {
     }
 
-    public Producao(Long machineId, double consumoKw,
-                    String horarioAtivacao, int pecasProduzidas) {
-        this.machineId = machineId;
+    public Producao(Long id, Long maquinaId, Double consumoKw, String horarioAcionamento, Integer pecasProduzidas) {
+        this.id = id;
+        this.maquinaId = maquinaId;
         this.consumoKw = consumoKw;
-        this.horarioAtivacao = horarioAtivacao;
+        this.horarioAcionamento = horarioAcionamento;
         this.pecasProduzidas = pecasProduzidas;
     }
 
-    public Long getMachineId() {
-        return machineId;
-    }
+    public Long getId() { return id; }
+    public void setId(Long id) { this.id = id; }
 
-    public void setMachineId(Long machineId) {
-        this.machineId = machineId;
-    }
+    public Long getMaquinaId() { return maquinaId; }
+    public void setMaquinaId(Long maquinaId) { this.maquinaId = maquinaId; }
 
-    public double getConsumoKw() {
-        return consumoKw;
-    }
+    public Double getConsumoKw() { return consumoKw; }
+    public void setConsumoKw(Double consumoKw) { this.consumoKw = consumoKw; }
 
-    public void setConsumoKw(double consumoKw) {
-        this.consumoKw = consumoKw;
-    }
+    public String getHorarioAcionamento() { return horarioAcionamento; }
+    public void setHorarioAcionamento(String horarioAcionamento) { this.horarioAcionamento = horarioAcionamento; }
 
-    public String getHorarioAtivacao() {
-        return horarioAtivacao;
-    }
-
-    public void setHorarioAtivacao(String horarioAtivacao) {
-        this.horarioAtivacao = horarioAtivacao;
-    }
-
-    public int getPecasProduzidas() {
-        return pecasProduzidas;
-    }
-
-    public void setPecasProduzidas(int pecasProduzidas) {
-        this.pecasProduzidas = pecasProduzidas;
-    }
+    public Integer getPecasProduzidas() { return pecasProduzidas; }
+    public void setPecasProduzidas(Integer pecasProduzidas) { this.pecasProduzidas = pecasProduzidas; }
 }
